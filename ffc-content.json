@@ -1,0 +1,30 @@
+{
+  "domain": "stepsforsmilesusa.org",
+  "charityName": "Steps for Smiles",
+  "websiteSituation": "",
+  "currentWebsiteUrl": "https://www.facebook.com/profile.php?id=61592815151584",
+  "domainRegistrar": "",
+  "requesterGitHubUsername": "davidguerra-b",
+  "technicalPocGitHubUsername": "davidguerra-b",
+  "cloudflareZoneControlled": false,
+  "footer": {
+    "email": "stepsforsmiles.usa@gmail.com",
+    "phone": "(512) 886-0671",
+    "address": "8127 Mesa Dr, Ste B206 PMB 57, Austin, TX 78759, Austin, TX",
+    "ein": "33-4121208",
+    "irsStatus": "501(c)(3) (approved)",
+    "guideStarProfileUrl": "https://www.guidestar.org/profile/33-4121208",
+    "guideStarDirectProfileUrl": "https://www.guidestar.org/profile/33-4121208",
+    "socialLinks": [
+      "facebook: https://www.facebook.com/profile.php?id=61592815151584",
+      "linkedin: https://www.linkedin.com/company/steps-for-smiles"
+    ],
+    "mission": "Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.",
+    "donationUrl": "https://www.zeffy.com/en-US/donation-form/give-a-child-a-reason-to-smile",
+    "volunteerUrl": "https://www.idealist.org/en/nonprofit/284e5b3b24c348c49b55b6da23adc5ed-steps-for-smiles-austin"
+  },
+  "leadership": [],
+  "generatedUtc": "2026-12-12T12:39:16.4162331Z",
+  "pendingFields": ["team"],
+  "pendingRendered": true
+}

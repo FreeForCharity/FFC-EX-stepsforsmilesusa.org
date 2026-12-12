@@ -252,65 +252,47 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Free For Charity',
-  tagline: 'Reduce Costs, Increase Impact',
+  name: 'Steps for Smiles',
+  tagline: 'Nonprofit Organization',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
-  donationUrl: '',
-  volunteerUrl: '',
+  donationUrl: 'https://www.zeffy.com/en-US/donation-form/give-a-child-a-reason-to-smile',
+  volunteerUrl:
+    'https://www.idealist.org/en/nonprofit/284e5b3b24c348c49b55b6da23adc5ed-steps-for-smiles-austin',
   description:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues—putting more resources back into their missions.',
+    'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
   shortDescription:
-    'Connecting students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
+    'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
   // A fork with a custom domain sets its own origin here (and no basePath).
   url: 'https://freeforcharity.github.io',
-  twitterHandle: '@freeforcharity',
-  contactEmail: 'clarkemoyer@freeforcharity.org',
-  keywords: [
-    'nonprofit',
-    'charity',
-    'volunteer',
-    'donate',
-    'free hosting',
-    'domains',
-    'Microsoft 365',
-  ],
+  twitterHandle: '',
+  contactEmail: 'stepsforsmiles.usa@gmail.com',
+  keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Steps for Smiles'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61592815151584' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/steps-for-smiles' },
   ],
-  ein: '46-2471893',
-  foundingDate: '2014',
+  ein: '33-4121208',
   nonprofitStatus: 'https://schema.org/Nonprofit501c3',
-  phone: { display: '(520) 222-8104', tel: '5202228104' },
+  phone: { display: '(512) 886-0671', tel: '5128860671' },
   addresses: [
     {
       label: 'Main Address',
-      lines: ['4030 Wake Forrest Road', 'Suite 349', 'Raleigh, NC 27609'],
+      lines: ['8127 Mesa Dr, Ste B206 PMB 57, Austin, TX 78759, Austin, TX'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609',
-    },
-    {
-      label: 'PA Office Address',
-      lines: ['301 Science Park Road, Suite 119', 'State College, PA 16803'],
-      mapUrl:
-        'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
+        'https://www.google.com/maps/search/?api=1&query=8127%20Mesa%20Dr%2C%20Ste%20B206%20PMB%2057%2C%20Austin%2C%20TX%2078759%2C%20Austin%2C%20TX',
     },
   ],
   guidestar: {
-    sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg',
-    profileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed&isActive=true',
-    directProfileUrl:
-      'https://www.guidestar.org/profile/shared/bbbe173a-87b9-4af9-a8a2-cae255a95742',
+    sealUrl: '',
+    profileUrl: 'https://www.guidestar.org/profile/33-4121208',
+    directProfileUrl: 'https://www.guidestar.org/profile/33-4121208',
   },
   supportedBy: {
     name: 'Free For Charity',
@@ -335,6 +317,10 @@ export const siteConfig: SiteConfig = {
     eventsFacebookPageUrl: 'https://www.facebook.com/freeforcharity',
     microsoftFormUrl: 'https://forms.office.com/r/vePxGq6JqG',
   },
+
+  // Footer-standard fields still awaiting the charity; each renders a visible
+  // 'awaiting information' placeholder until it is filled in.
+  pending: ['team'],
 }
 
 /**
