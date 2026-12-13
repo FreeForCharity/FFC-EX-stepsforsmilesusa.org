@@ -253,7 +253,7 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'Steps for Smiles',
-  tagline: 'Nonprofit Organization',
+  tagline: 'Free dental care that gives children in Central America a reason to smile.',
   mission:
     'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
@@ -261,9 +261,9 @@ export const siteConfig: SiteConfig = {
   volunteerUrl:
     'https://www.idealist.org/en/nonprofit/284e5b3b24c348c49b55b6da23adc5ed-steps-for-smiles-austin',
   description:
-    'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
+    'Steps for Smiles provides free preventive dental care to children in underserved communities in Central America. Through PASOS, our school-based dental sealant program, volunteer teams have placed more than 26,000 sealants for over 8,000 children in Panama since 2014.',
   shortDescription:
-    'Steps for Smiles provides free preventive dental care to children in underserved communities who would not otherwise receive it. We equip, train, and expand PASOS, a school-based dental sealant program that has placed sealants for more than 8,000 children in Panama since 2014.',
+    "Free dental sealants that protect children's teeth in Panama and Honduras through PASOS, our school-based program.",
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
@@ -271,7 +271,17 @@ export const siteConfig: SiteConfig = {
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'stepsforsmiles.usa@gmail.com',
-  keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Steps for Smiles'],
+  keywords: [
+    'nonprofit',
+    'Steps for Smiles',
+    'dental sealants',
+    "children's dental care",
+    'Panama',
+    'Honduras',
+    'Central America',
+    'PASOS',
+    'Austin',
+  ],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [
@@ -317,10 +327,6 @@ export const siteConfig: SiteConfig = {
     eventsFacebookPageUrl: 'https://www.facebook.com/freeforcharity',
     microsoftFormUrl: 'https://forms.office.com/r/vePxGq6JqG',
   },
-
-  // Footer-standard fields still awaiting the charity; each renders a visible
-  // 'awaiting information' placeholder until it is filled in.
-  pending: ['team'],
 }
 
 /**
