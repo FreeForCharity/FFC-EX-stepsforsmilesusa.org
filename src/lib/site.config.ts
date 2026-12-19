@@ -76,6 +76,11 @@ export type SiteConfig = {
    * back to a `mailto:` to `contactEmail`. See `volunteerHref()`.
    */
   volunteerUrl: string
+  /**
+   * Optional sentence shown beside the Donate button on a charity's site.
+   * Empty or omitted falls back to "By donating you help drive {name}'s mission."
+   */
+  donateMessage?: string
   /** Plain-language description used for the <meta description> tag. */
   description: string
   /**
@@ -260,10 +265,12 @@ export const siteConfig: SiteConfig = {
   donationUrl: 'https://www.zeffy.com/en-US/donation-form/give-a-child-a-reason-to-smile',
   volunteerUrl:
     'https://www.idealist.org/en/nonprofit/284e5b3b24c348c49b55b6da23adc5ed-steps-for-smiles-austin',
+  donateMessage:
+    'Your gift provides sealants and preventive dental care to children in Central America.',
   description:
     'Steps for Smiles provides free preventive dental care to children in underserved communities in Central America. Through PASOS, our school-based dental sealant program, volunteer teams have placed more than 26,000 sealants for over 8,000 children in Panama since 2014.',
   shortDescription:
-    "Free dental sealants that protect children's teeth in Panama and Honduras through PASOS, our school-based program.",
+    "Free dental sealants that protect children's teeth in Panama through PASOS, our school-based program, with Honduras planned for 2027.",
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
@@ -294,9 +301,9 @@ export const siteConfig: SiteConfig = {
   addresses: [
     {
       label: 'Main Address',
-      lines: ['8127 Mesa Dr, Ste B206 PMB 57, Austin, TX 78759, Austin, TX'],
+      lines: ['8127 Mesa Dr, Ste B206 PMB 57, Austin, TX 78759'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=8127%20Mesa%20Dr%2C%20Ste%20B206%20PMB%2057%2C%20Austin%2C%20TX%2078759%2C%20Austin%2C%20TX',
+        'https://www.google.com/maps/search/?api=1&query=8127%20Mesa%20Dr%2C%20Ste%20B206%20PMB%2057%2C%20Austin%2C%20TX%2078759',
     },
   ],
   guidestar: {

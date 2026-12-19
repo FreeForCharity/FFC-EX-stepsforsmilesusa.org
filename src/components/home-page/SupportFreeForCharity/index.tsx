@@ -61,7 +61,8 @@ const Index = () => {
             <p className="mb-[20px] font-[400] text-[1.5625rem] leading-[150%] tracking-[0] text-center lg:text-left lato-font">
               {isSupportingOrgSite()
                 ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
-                : `By donating you help drive ${siteConfig.name}'s mission.`}
+                : siteConfig.donateMessage?.trim() ||
+                  `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
             {/* Pointing hands image - flipped horizontally to point toward the form on the right */}
             <div className="w-full flex justify-center lg:justify-end">

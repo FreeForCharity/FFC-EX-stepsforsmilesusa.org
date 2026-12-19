@@ -25,6 +25,12 @@
   }
 }
 
+/* Keep in-page jumps (menu links, #anchors) clear of the fixed header, which
+   is 80px tall at the top of the page. */
+html {
+  scroll-padding-top: 80px;
+}
+
 @theme inline {
   /* Tailwind design tokens mapped to brand variables */
   --color-primary: var(--ffc-primary);
