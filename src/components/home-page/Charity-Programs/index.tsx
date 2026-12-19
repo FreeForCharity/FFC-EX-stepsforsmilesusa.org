@@ -20,7 +20,7 @@ const CharityPrograms = () => {
           {configuredPrograms.map((program) => (
             <li
               key={program.title}
-              className="rounded-lg border border-[#2B627B]/30 bg-white p-8 shadow-sm"
+              className="rounded-lg border border-[#1b314c]/30 bg-white p-8 shadow-sm"
             >
               <h3 className="mb-4 text-[1.625rem] font-[600] leading-[120%] lato-font">
                 {program.title}
@@ -30,7 +30,7 @@ const CharityPrograms = () => {
           ))}
         </ul>
       </div>
-      <div className="w-[95%] mt-[80px] mx-auto border border-[#2B627B]"></div>
+      <div className="w-[95%] mt-[80px] mx-auto border border-[#1b314c]"></div>
     </section>
   )
 }

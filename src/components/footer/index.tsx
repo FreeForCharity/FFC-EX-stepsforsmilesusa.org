@@ -162,7 +162,7 @@ const Footer: React.FC = () => {
                       href={link.href}
                       target={isExternal ? '_blank' : undefined}
                       rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
+                      className="hover:text-[#e8667a] hover:tracking-widest transition-all text-[1rem] font-[500]"
                     >
                       {link.name}
                     </Link>
@@ -212,7 +212,7 @@ const Footer: React.FC = () => {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
+                      className="hover:text-[#e8667a] hover:tracking-widest transition-all text-[1rem] font-[500]"
                     >
                       {link.name}
                     </Link>
@@ -225,7 +225,7 @@ const Footer: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => window.openCookiePreferences?.()}
-                    className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500]"
+                    className="hover:text-[#e8667a] hover:tracking-widest transition-all text-[1rem] font-[500]"
                   >
                     Cookie Preferences
                   </button>
@@ -235,7 +235,7 @@ const Footer: React.FC = () => {
                       and the Colorado / Connecticut equivalents). Required to
                       be reachable from every page, which is why it lives here
                       rather than only inside the preferences modal. */}
-                  <SaleShareOptOut className="hover:text-[#F58C23] hover:tracking-widest transition-all text-[1rem] font-[500] text-left" />
+                  <SaleShareOptOut className="hover:text-[#e8667a] hover:tracking-widest transition-all text-[1rem] font-[500] text-left" />
                 </li>
               </ul>
             </nav>
@@ -248,7 +248,7 @@ const Footer: React.FC = () => {
 
           <div className="space-y-4 text-sm">
             <div className="flex items-start gap-3">
-              <FiMail className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+              <FiMail className="w-10 h-10 text-[#e8667a] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-[500] text-[1.375rem]">E-mail</p>
                 {isPending('email') ? (
@@ -269,7 +269,7 @@ const Footer: React.FC = () => {
                 with no tel: link. */}
             {isPending('phone') && (
               <div className="flex items-start gap-3">
-                <FiPhone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <FiPhone className="w-10 h-10 text-[#e8667a] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[1.375rem]">Call Us Today</p>
                   <PendingNote className={PENDING_NOTE_CLASS} />
@@ -278,7 +278,7 @@ const Footer: React.FC = () => {
             )}
             {phone && (
               <div className="flex items-start gap-3">
-                <FiPhone className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <FiPhone className="w-10 h-10 text-[#e8667a] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[1.375rem]">Call Us Today</p>
                   <a
@@ -294,7 +294,7 @@ const Footer: React.FC = () => {
             {/* A pending address shows the placeholder, with no map link. */}
             {isPending('address') && (
               <div className="flex items-start gap-3">
-                <FiMapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <FiMapPin className="w-10 h-10 text-[#e8667a] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[1.375rem]">Address</p>
                   <PendingNote className={PENDING_NOTE_CLASS} />
@@ -310,7 +310,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 hover:opacity-80 transition-opacity"
               >
-                <FiMapPin className="w-10 h-10 text-orange-500 flex-shrink-0 mt-0.5" />
+                <FiMapPin className="w-10 h-10 text-[#e8667a] flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-[500] text-[1.375rem]">{address.label}</p>
                   <p className="font-[500] text-[1rem] aria-font">
@@ -345,7 +345,7 @@ const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="bg-orange-500 p-2 rounded-full hover:bg-orange-600 transition-colors"
+                    className="bg-[#7e1726] p-2 rounded-full hover:bg-[#7e1726] transition-colors"
                   >
                     <Icon className="w-6 h-6 text-white" />
                   </a>
