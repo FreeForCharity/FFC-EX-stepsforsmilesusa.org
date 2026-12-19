@@ -8,6 +8,11 @@
 import member1 from './team/david-l-guerra.json'
 import member2 from './team/martha-g-wheeler.json'
 import member3 from './team/edward-j-guerra.json'
+import member4 from './team/patricia-g-mattingly.json'
+import member5 from './team/gabriela-g-jetton.json'
+import member6 from './team/andres-guerra.json'
+import member7 from './team/adonis-selva.json'
+import member8 from './team/jackeline-house-caceres.json'
 
 export type TeamMember = {
   /** Full name; the first + last initials seed the avatar monogram. */
@@ -22,7 +27,16 @@ export type TeamMember = {
   linkedinUrl?: string
 }
 
-export const team: TeamMember[] = [member1, member2, member3]
+export const team: TeamMember[] = [
+  member1,
+  member2,
+  member3,
+  member4,
+  member5,
+  member6,
+  member7,
+  member8,
+]
 
 // `team` is assembled from a fixed list of JSON imports, so its length never
 // drops to 0 when a fork blanks those JSON files (rather than deleting entries).

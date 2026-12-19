@@ -42,6 +42,13 @@ describe('memberInitials', () => {
   it('degrades to a placeholder for an empty name', () => {
     expect(memberInitials('   ')).toBe('?')
   })
+  it('ignores credentials after a comma', () => {
+    expect(memberInitials('David L. Guerra, DDS')).toBe('DG')
+  })
+  it('ignores a leading honorific', () => {
+    expect(memberInitials('Dr. Adonis Selva')).toBe('AS')
+    expect(memberInitials('Dr')).toBe('D')
+  })
 })
 
 describe('TeamMemberCard', () => {

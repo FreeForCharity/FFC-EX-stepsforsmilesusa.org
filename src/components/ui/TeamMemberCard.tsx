@@ -12,15 +12,24 @@ interface TeamMemberCardProps {
   linkedinUrl?: string
 }
 
+/** Leading honorifics skipped when building initials ("Dr. Adonis Selva" -> "AS"). */
+const HONORIFICS = new Set(['dr', 'mr', 'mrs', 'ms', 'mx', 'rev', 'prof'])
+
 /**
  * Build the avatar monogram from a name: the first letter of the first and
- * last whitespace-separated parts (e.g. "Clarke Moyer" -> "CM", "Cher" -> "C").
+ * last whitespace-separated parts (e.g. "Clarke Moyer" -> "CM", "Cher" -> "C"),
+ * ignoring credentials after a comma and a leading honorific such as "Dr.".
  * We deliberately render initials instead of a photo — LinkedIn's ToS prohibit
  * scraping and there is no API to fetch a third party's portrait by profile
  * URL, so a forking charity never has to source or host member photos.
  */
 export function memberInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean)
+  // Credentials after a comma ("David L. Guerra, DDS") and a leading honorific
+  // ("Dr. Adonis Selva") are not part of the person's initials.
+  const parts = name.split(',')[0].trim().split(/\s+/).filter(Boolean)
+  if (parts.length > 1 && HONORIFICS.has(parts[0].replace(/\.$/, '').toLowerCase())) {
+    parts.shift()
+  }
   if (parts.length === 0) return '?'
   const first = parts[0].charAt(0)
   const last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : ''
