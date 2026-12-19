@@ -65,6 +65,28 @@ test.describe('Header scroll behaviour', () => {
     await expect(volunteer).not.toHaveClass(/text-blue-600/)
   })
 
+  test('scrolls to the section when a menu link is clicked on the home page', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' })
+    for (const [label, id] of [
+      ['Mission', 'mission'],
+      ['Programs', 'programs'],
+    ] as const) {
+      await page.evaluate(() => window.scrollTo(0, 0))
+      // Retry the click: until the page hydrates, Next.js may reset the scroll.
+      await expect(async () => {
+        await nav.getByRole('link', { name: label, exact: true }).click()
+        await expect(page).toHaveURL(new RegExp(`/#${id}$`), { timeout: 1000 })
+        const top = await page.evaluate(
+          (sectionId) => document.getElementById(sectionId)?.getBoundingClientRect().top ?? -1,
+          id
+        )
+        // The section sits just under the fixed header, not further down the page.
+        expect(top).toBeGreaterThanOrEqual(0)
+        expect(top).toBeLessThan(120)
+      }).toPass({ timeout: 15_000 })
+    }
+  })
+
   test('keeps highlighting after moving from another page to the home page', async ({ page }) => {
     // Header links on the policy pages are client-side links back to /#section.
     await page.goto('/privacy-policy/')

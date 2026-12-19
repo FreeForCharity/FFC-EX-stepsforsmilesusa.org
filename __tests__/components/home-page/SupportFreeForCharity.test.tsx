@@ -38,6 +38,13 @@ describe('SupportFreeForCharity', () => {
     expect(container.textContent).not.toMatch(/Domain, Website, and other services/)
   })
 
+  it("shows a charity's own donate message when it sets one", () => {
+    asCharitySite({ donateMessage: 'Your gift stocks the pantry shelves every week.' })
+    const { container } = render(<Support />)
+    expect(container.textContent).toContain('Your gift stocks the pantry shelves every week.')
+    expect(container.textContent).not.toContain(`${CHARITY.name}'s mission`)
+  })
+
   // FreeForCharity/FFC-Cloudflare-Automation#1391: integrations.zeffyDonationUrl
   // is the supporting organization's endowment form. A charity site embedding
   // it would collect donations to another organization under its own name.

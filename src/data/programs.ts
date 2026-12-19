@@ -19,7 +19,7 @@ export const programs: Program[] = [
   {
     title: 'PASOS+',
     description:
-      'Led by the Lions Club de Balboa since 2018, PASOS+ adds hearing and vision screening, so children are seen for more than their teeth in a single visit.',
+      'Led by the Lions Club de Balboa since 2018, PASOS+ adds hearing and vision screening at many missions, so children are seen for more than their teeth in a single visit.',
   },
   {
     title: 'PASOS Honduras',

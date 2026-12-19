@@ -69,6 +69,28 @@ const Header: React.FC = () => {
     setIsMobileMenuOpen(false)
   }
 
+  // On the home page, scroll to the section ourselves instead of leaving a
+  // same-page hash link to the router: in Firefox the router's hash scroll can
+  // leave the page where it is while the address bar changes to /#section.
+  // scrollIntoView() follows the CSS scroll-behavior (smooth unless the visitor
+  // asked for reduced motion). Modified clicks (new tab, etc.) and every other
+  // page keep the default link behaviour.
+  const handleMenuClick = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    setIsMobileMenuOpen(false)
+    if (pathname !== '/') return
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return
+    }
+    const sectionId = path.replace('/#', '')
+    const target = document.getElementById(sectionId)
+    if (!target) return
+    event.preventDefault()
+    target.scrollIntoView()
+    if (window.location.hash !== `#${sectionId}`) {
+      window.history.pushState(null, '', `#${sectionId}`)
+    }
+  }
+
   const isActive = (path: string) => {
     // The menu links are sections of the home page, so on a policy page none
     // of them is where the visitor is.
@@ -106,11 +128,11 @@ const Header: React.FC = () => {
                   <Image
                     src={assetPath('/Images/logo.webp')}
                     alt={siteConfig.name}
-                    width={686}
-                    height={234}
+                    width={160}
+                    height={160}
                     priority
                     className={`w-auto max-w-none object-contain transition-all duration-300 ${
-                      isScrolled ? 'h-7' : 'h-11'
+                      isScrolled ? 'h-11' : 'h-16'
                     }`}
                   />
                 </Link>
@@ -133,7 +155,7 @@ const Header: React.FC = () => {
                             // Guidance: ui-components/scrollspy).
                             aria-current={isActive(item.path) ? 'true' : undefined}
                             href={item.path}
-                            onClick={handleLinkClick}
+                            onClick={(event) => handleMenuClick(event, item.path)}
                             className={`flex items-center px-3 py-2 text-[0.875rem] transition-colors duration-200 ${
                               isActive(item.path)
                                 ? 'text-blue-600'
@@ -214,7 +236,7 @@ const Header: React.FC = () => {
                     <Link
                       aria-current={isActive(item.path) ? 'true' : undefined}
                       href={item.path}
-                      onClick={handleLinkClick}
+                      onClick={(event) => handleMenuClick(event, item.path)}
                       className={`block px-4 py-2 rounded-lg text-sm font-[600] ${
                         isActive(item.path)
                           ? 'bg-blue-50 text-blue-600'

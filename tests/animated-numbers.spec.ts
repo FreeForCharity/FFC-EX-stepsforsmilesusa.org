@@ -19,7 +19,7 @@ test.describe('Results 2023 Animated Numbers', () => {
   // Helper selector for ResultCard components - uses the distinctive border class
   // to identify the card containing a specific description
   const getResultCard = (page: import('@playwright/test').Page, description: string) =>
-    page.locator(`div.border-\\[\\#F58629\\]:has(p:text-is("${description}"))`)
+    page.locator(`div.border-\\[\\#7e1726\\]:has(p:text-is("${description}"))`)
 
   test('should display the Results section with all statistics', async ({ page }) => {
     // Navigate to the homepage

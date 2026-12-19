@@ -61,7 +61,8 @@ const Index = () => {
             <p className="mb-[20px] font-[400] text-[1.5625rem] leading-[150%] tracking-[0] text-center lg:text-left lato-font">
               {isSupportingOrgSite()
                 ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
-                : `By donating you help drive ${siteConfig.name}'s mission.`}
+                : siteConfig.donateMessage?.trim() ||
+                  `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
             {/* Pointing hands image - flipped horizontally to point toward the form on the right */}
             <div className="w-full flex justify-center lg:justify-end">
@@ -100,7 +101,7 @@ const Index = () => {
                   {...(/^https:/i.test(donateLink)
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
-                  className="rounded-[27px] flex items-center justify-center px-[32px] py-[18px] text-white bg-[#2A6682] text-[1.25rem] font-[400] lato-font"
+                  className="rounded-[27px] flex items-center justify-center px-[32px] py-[18px] text-white bg-[#1b314c] text-[1.25rem] font-[400] lato-font"
                 >
                   Donate to {siteConfig.name}
                 </a>

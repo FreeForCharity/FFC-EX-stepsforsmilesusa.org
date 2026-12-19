@@ -89,10 +89,11 @@ export const CHARITY: Partial<SiteConfig> = {
  * `pending` is cleared first. CHARITY supplies every field, so nothing is
  * pending unless a test says so in `overrides` -- and a fork's own checked-in
  * `pending` (e.g. ['volunteerUrl']) must not leak into a test about a
- * different state.
+ * different state. The same goes for a fork's own optional `donateMessage`.
  */
 export function asCharitySite(overrides: Partial<SiteConfig> = {}): void {
   delete (siteConfig as Partial<SiteConfig>).pending
+  delete (siteConfig as Partial<SiteConfig>).donateMessage
   Object.assign(siteConfig, JSON.parse(JSON.stringify(CHARITY)), overrides)
 }
 
