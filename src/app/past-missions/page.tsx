@@ -27,10 +27,10 @@ export default function PastMissions() {
         <p className="text-[1.25rem] leading-[1.875rem] mb-12 lato-font">{pastMissionsIntro}</p>
         <ul className="space-y-14">
           {pastMissions.map((photo) => (
-            <li key={photo.src}>
+            <li key={photo.file}>
               <figure>
                 <Image
-                  src={assetPath(photo.src)}
+                  src={assetPath(`/Images/past-missions/${photo.file}`)}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
