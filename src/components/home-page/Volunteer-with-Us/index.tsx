@@ -39,10 +39,10 @@ const index = () => {
 
         <Image
           src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Volunteer-with-Us"
-          width={1083}
-          height={607}
-          className="mx-auto mt-[40px]"
+          alt="Our team at the pre-mission training session"
+          width={1280}
+          height={774}
+          className="mx-auto mt-[40px] rounded-[20px]"
           loading="lazy"
         ></Image>
       </div>
