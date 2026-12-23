@@ -64,14 +64,13 @@ const Index = () => {
                 : siteConfig.donateMessage?.trim() ||
                   `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
-            {/* Pointing hands image - flipped horizontally to point toward the form on the right */}
             <div className="w-full flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[400px] aspect-[578/386]">
+              <div className="relative w-full max-w-[400px] aspect-[4/3]">
                 <Image
                   src={assetPath('/Images/support-free-for-charity.webp')}
-                  alt="support free for charity image"
+                  alt="Our sealant room, set up in a school classroom"
                   fill
-                  className="object-contain scale-x-[-1]"
+                  className="object-cover rounded-[20px]"
                   loading="lazy"
                 />
               </div>
