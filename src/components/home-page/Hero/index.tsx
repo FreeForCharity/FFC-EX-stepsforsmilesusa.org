@@ -63,13 +63,13 @@ const CharityHeroBackground = () => {
         </div>
 
         {/* Fixed right side image section */}
-        <div className="relative w-full max-w-[445px] aspect-square bg-white rounded-full p-12 flex items-center justify-center">
+        <div className="relative w-full max-w-[445px] aspect-square bg-white rounded-full p-3 flex items-center justify-center">
           <div className="relative w-full h-full">
             <Image
               src={assetPath('/Images/figma-hero-img.webp')}
-              alt="Hero image"
+              alt="A dentist places sealants using one of our portable units as more teams work behind her"
               fill
-              className="object-contain"
+              className="object-cover rounded-full"
               priority
               sizes="(max-width: 1024px) 100vw, 445px"
             />

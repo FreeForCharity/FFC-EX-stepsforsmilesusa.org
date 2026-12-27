@@ -16,6 +16,7 @@ import {
 } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
+import { pastMissions } from '@/data/past-missions'
 
 interface MenuItem {
   label: string
@@ -33,13 +34,16 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
   { label: 'Mission', path: '/#mission' },
   { label: 'Programs', path: '/#programs' },
+  { label: 'Past Missions', path: '/past-missions' },
   { label: 'Volunteer', path: '/#volunteer' },
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
   { label: 'Team', path: '/#team' },
 ]
-const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.replace('/#', '')).filter(
-  (section) => section !== 'hero'
+// Only the home page's #sections are watched; a link to its own page (Past
+// Missions) is marked current by its path instead.
+const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.flatMap((item) =>
+  item.path.startsWith('/#') && item.path !== '/#hero' ? [item.path.slice(2)] : []
 )
 // The header shrinks once the page has scrolled this far.
 const SHRINK_AFTER = 50
@@ -59,6 +63,7 @@ const Header: React.FC = () => {
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
+    if (item.path === '/past-missions') return pastMissions.length > 0
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
     return true
@@ -77,7 +82,7 @@ const Header: React.FC = () => {
   // page keep the default link behaviour.
   const handleMenuClick = (event: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     setIsMobileMenuOpen(false)
-    if (pathname !== '/') return
+    if (pathname !== '/' || !path.startsWith('/#')) return
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return
     }
@@ -92,6 +97,8 @@ const Header: React.FC = () => {
   }
 
   const isActive = (path: string) => {
+    // A menu link to its own page is current on that page.
+    if (!path.startsWith('/#')) return pathname === path || pathname === `${path}/`
     // The menu links are sections of the home page, so on a policy page none
     // of them is where the visitor is.
     if (pathname !== '/') return false
