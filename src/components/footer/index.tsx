@@ -17,6 +17,7 @@ import {
   teamSectionVisible,
 } from '@/lib/section-visibility'
 import PendingNote from '@/components/ui/PendingNote'
+import { pastMissions } from '@/data/past-missions'
 
 // Footer-standard placeholder styling on the black footer background.
 const PENDING_NOTE_CLASS = 'text-[0.9375rem] text-gray-300'
@@ -143,6 +144,10 @@ const Footer: React.FC = () => {
                 // Programs / Events / FAQ self-hide (section-visibility.ts /
                 // eventsSectionVisible); drop the dead quick-link too.
                 ...(anyProgramsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
+                // The Past Missions page, linked while it has photos (as in the header).
+                ...(pastMissions.length > 0
+                  ? [{ name: 'Past Missions', href: '/past-missions' }]
+                  : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.

@@ -15,6 +15,17 @@ export type MissionPhoto = {
 
 export const pastMissionsIntro = 'We have completed 21 mission trips in Panama since 2014.'
 
+/** The "Our Impact" box above the photos, in the charity's own figures. */
+export const pastMissionsImpact: { figure: string; label: string }[] = [
+  { figure: '21', label: 'mission trips in Panama since 2014' },
+  { figure: '26,000+', label: 'dental sealants placed' },
+  { figure: '8,000+', label: 'children treated' },
+  {
+    figure: '15,000+',
+    label: 'more children reached by PASOS+ hearing, vision and other services',
+  },
+]
+
 export const pastMissions: MissionPhoto[] = [
   {
     file: 'photo-03.webp',

@@ -128,6 +128,15 @@ describe('Footer component', () => {
     expect(attributionLink).toBeDefined()
   })
 
+  it('links the Past Missions page in Quick Links', () => {
+    render(<Footer />)
+    const quickLinks = screen.getByRole('navigation', { name: 'Quick links' })
+    const link = Array.from(quickLinks.querySelectorAll('a')).find(
+      (a) => a.textContent === 'Past Missions'
+    )
+    expect(link).toHaveAttribute('href', '/past-missions')
+  })
+
   it('always renders the Supported Charity Login quick link to the hub', () => {
     render(<Footer />)
     const hubLink = screen.getByText('Supported Charity Login').closest('a')
